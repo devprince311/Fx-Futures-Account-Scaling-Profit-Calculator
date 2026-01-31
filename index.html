@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fx/Futures Account Scaling & Profit Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#" class="navbar-logo"><img src="images/logo.png" alt="TraderInside"></a>
+        <h1 class="navbar-title">Fx/Futures Account Scaling & Profit Calculator</h1>
+    </nav>
+
+    <div class="container">
+        <div class="calculator-grid">
+            <!-- INPUTS COLUMN -->
+            <div class="inputs-section">
+                
+                <!-- Profile & Goals -->
+                <div class="card">
+                    <h2>Profile & Goals</h2>
+                    <div class="form-group">
+                        <label for="accountSize">Account Size ($)</label>
+                        <input type="number" id="accountSize" placeholder="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="commissionPercent">Commission (% of profits)</label>
+                        <input type="number" id="commissionPercent" placeholder="0" min="0" max="100" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="avgMonthlyProfitPercent">Average Monthly Profit (%)</label>
+                        <input type="number" id="avgMonthlyProfitPercent" placeholder="0" min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="timeHorizon">Time Horizon (years)</label>
+                        <input type="number" id="timeHorizon" placeholder="10" min="1" max="50" value="10">
+                    </div>
+                </div>
+
+                <!-- Portfolio Diversification (allocation of yearly net profit only) -->
+                <div class="card">
+                    <h2>Portfolio Diversification</h2>
+                    <p class="diversification-note">Allocation % of yearly net profit only (0–100).</p>
+                    <div class="form-group">
+                        <label for="stockAllocation">Stock Market (%)</label>
+                        <input type="number" id="stockAllocation" placeholder="10" min="0" max="100" step="0.1" value="10" class="allocation-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="cryptoAllocation">Crypto (%)</label>
+                        <input type="number" id="cryptoAllocation" placeholder="10" min="0" max="100" step="0.1" value="10" class="allocation-input">
+                    </div>
+                    <div id="customAssetsContainer" class="custom-assets-container"></div>
+                    <button type="button" class="add-custom-asset-btn" id="addCustomAssetBtn">+ Add Custom Asset</button>
+                </div>
+
+            </div>
+
+            <!-- OUTPUTS COLUMN -->
+            <div class="outputs-section">
+                <div class="sticky-wrapper">
+                    <!-- SECTION 1: Account Scaling -->
+                    <div class="result-card account-scaling-card">
+                        <h3>Account Scaling</h3>
+                        <p class="section-note">Scaling based on profits: 1 additional account per 1% profit achieved.</p>
+                        <div class="form-group">
+                            <label for="extraAccountsNeeded">No. of extra accounts needed</label>
+                            <input type="number" id="extraAccountsNeeded" placeholder="1" min="1" max="10" value="1" class="allocation-input">
+                        </div>
+                        <div class="row">
+                            <span>Total number of accounts:</span>
+                            <span class="value" id="totalAccounts">0</span>
+                        </div>
+                        <div class="row highlight">
+                            <span>Total combined account size:</span>
+                            <span class="value" id="totalCombinedAccountSize">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Diversification</h3>
+                        <div id="diversificationBreakdown" class="diversification-breakdown">
+                            <div class="row"><span>Stock Market:</span><span class="value" id="diversificationStock">$0.00</span></div>
+                            <div class="row"><span>Crypto:</span><span class="value" id="diversificationCrypto">$0.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: Projected Wealth -->
+                    <div class="result-card total-wealth">
+                        <h3>Projected Wealth</h3>
+                        <div class="row">
+                            <span>Total profits over time (after commission):</span>
+                            <span class="value" id="totalProjectedWealth">$0.00</span>
+                        </div>
+                        <div class="row highlight">
+                            <span>Final projected portfolio value:</span>
+                            <span class="value big-number" id="finalProjectedValue">$0.00</span>
+                        </div>
+                        <p class="subtitle">over <span id="displayYears">10</span> years</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section (Full Width / Central) -->
+        <div class="card cta-card full-width-cta">
+            <p class="cta-text">Want to learn how to scale your accounts and maximize profits even further?</p>
+            <a href="#" class="cta-button">Join us</a>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <a href="#" class="footer-logo"><img src="images/logo.png" alt="TraderInside"></a>
+            <div class="footer-info">
+                <p class="footer-tagline">Plan your financial future.</p>
+                <div class="footer-links">
+                    <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                    <a href="#" aria-label="YouTube">YouTube</a>
+                </div>
+                <p class="footer-legal">&copy; TraderInside. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
